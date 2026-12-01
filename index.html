@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pizzas artesanais preparadas com ingredientes selecionados. Conheça nosso cardápio!">
+
+    <title>Forno Nobre | Pizzaria</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <header class="cabecalho">
+        <div class="container navegacao">
+
+            <a href="#" class="logo">
+                FORNO<span>NOBRE.</span>
+            </a>
+
+            <nav class="menu">
+                <a href="#inicio">Início</a>
+                <a href="#cardapio">Cardápio</a>
+                <a href="#sobre">Nossa história</a>
+                <a href="#contato">Contato</a>
+            </nav>
+
+            <a href="#cardapio" class="botao-pedido">
+                Fazer pedido
+            </a>
+
+        </div>
+    </header>
+    
+    <main>
+
+        <section class="hero" id="inicio">
+
+            <div class="container hero-conteudo">
+
+                <div class="hero-texto">
+
+                    <span class="hero-etiqueta">
+                        PIZZAS ARTESANAIS • FEITAS COM PAIXÃO
+                    </span>
+
+                    <h1>
+                        O verdadeiro sabor
+                        começa no <span>forno.</span>
+                    </h1>
+
+                    <p>
+                        Ingredientes selecionados, massa de fermentação
+                        natural e aquele sabor irresistível que transforma
+                        qualquer momento em uma ocasião especial.
+                    </p>
+
+                    <div class="hero-botoes">
+                        <a href="#cardapio" class="botao-principal">
+                            Explorar cardápio
+                        </a>
+
+                        <a href="#sobre" class="botao-secundario">
+                            Conheça nossa história
+                        </a>
+                    </div>
+
+                    <div class="hero-destaque">
+                        <span>✦</span>
+                        Tradição, qualidade e sabor em cada fatia.
+                    </div>
+
+                </div>
+
+                <div class="hero-imagem">
+                    <img
+                        src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=1000"
+                        alt="Pizza artesanal recém-saída do forno"
+                    >
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="cardapio" id="cardapio">
+
+            <div class="container">
+
+                <div class="cardapio-cabecalho">
+                    <span class="subtitulo">NOSSO CARDÁPIO</span>
+
+                    <h2>
+                        Sabores que conquistam
+                        <span>cada fatia.</span>
+                    </h2>
+
+                    <p>
+                        Receitas especiais, ingredientes selecionados
+                        e muito sabor para compartilhar.
+                    </p>
+                </div>
+
+
+                <div class="categorias-cardapio">
+
+                    <button class="categoria-btn ativo" data-categoria="todas">
+                        Todas
+                    </button>
+
+                    <button class="categoria-btn" data-categoria="tradicionais">
+                        Tradicionais
+                    </button>
+
+                    <button class="categoria-btn" data-categoria="especiais">
+                        Especiais
+                    </button>
+
+                </div>
+
+
+                <div class="lista-pizzas">
+
+                    <!-- PIZZA 1 -->
+
+                    <article class="pizza-card" data-categoria="tradicionais">
+
+                        <div class="pizza-imagem">
+                            
+                            <img
+                                src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=700"
+                                alt="Pizza Margherita"
+                            />
+
+                        </div>
+
+                        <div class="pizza-info">
+
+                            <span class="pizza-categoria">CLÁSSICA</span>
+
+                            <h3>Margherita</h3>
+
+                            <p>
+                                Molho de tomate artesanal, muçarela,
+                                tomate fresco e manjericão.
+                            </p>
+
+                            <div class="pizza-rodape">
+                                <strong>R$ 49,90</strong>
+
+                                <button type="button">
+                                    Adicionar +
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    <!-- PIZZA 2 -->
+
+                    <article class="pizza-card" data-categoria="tradicionais">
+
+                        <div class="pizza-imagem">
+                            <img
+                                src="https://images.unsplash.com/photo-1628840042765-356cda07504e?w=700"
+                                alt="Pizza de calabresa"
+                            >
+                        </div>
+
+                        <div class="pizza-info">
+
+                            <span class="pizza-categoria">MAIS PEDIDA</span>
+
+                            <h3>Calabresa Especial</h3>
+
+                            <p>
+                                Calabresa fatiada, cebola roxa,
+                                muçarela e orégano.
+                            </p>
+
+                            <div class="pizza-rodape">
+                                <strong>R$ 54,90</strong>
+
+                                <button type="button">
+                                    Adicionar +
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    <!-- PIZZA 3 -->
+
+                    <article class="pizza-card" data-categoria="especiais">
+
+                        <div class="pizza-imagem">
+                            <img
+                                src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=700"
+                                alt="Pizza portuguesa"
+                            >
+                        </div>
+
+                        <div class="pizza-info">
+
+                            <span class="pizza-categoria">ESPECIAL</span>
+
+                            <h3>Portuguesa</h3>
+
+                            <p>
+                                Presunto, ovos, cebola, azeitonas,
+                                muçarela e molho especial.
+                            </p>
+
+                            <div class="pizza-rodape">
+                                <strong>R$ 57,90</strong>
+
+                                <button type="button">
+                                    Adicionar +
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="carrinho" id="carrinho">
+
+            <div class="container">
+
+                <div class="carrinho-cabecalho">
+                    <span class="subtitulo">SEU PEDIDO</span>
+                    <h2>Seu carrinho</h2>
+                    <p>Confira suas escolhas antes de finalizar.</p>
+                </div>
+
+                <div class="carrinho-conteudo">
+
+                    <div id="itens-carrinho">
+
+                        <p class="carrinho-vazio">
+                            Seu carrinho está vazio.
+                            Escolha uma pizza para começar!
+                        </p>
+
+                    </div>
+
+                    <div class="carrinho-resumo">
+
+                        <h3>Resumo do pedido</h3>
+
+                        <div class="resumo-linha">
+                            <span>Subtotal</span>
+                            <strong id="subtotal">R$ 0,00</strong>
+                        </div>
+
+                        <div class="resumo-linha total">
+                            <span>Total</span>
+                            <strong id="total">R$ 0,00</strong>
+                        </div>
+
+                        <button type="button" id="finalizar-pedido">
+                            Finalizar pedido
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
