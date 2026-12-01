@@ -844,3 +844,107 @@ a {
         padding: 22px;
     }
 }
+
+
+/* ITENS DO CARRINHO */
+
+.item-carrinho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid #444444;
+}
+
+.item-carrinho:last-child {
+    border-bottom: none;
+}
+
+.item-carrinho h3 {
+    color: #ffffff;
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.item-carrinho p {
+    color: #aaaaaa;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.item-carrinho strong {
+    color: #e63924;
+    font-size: 16px;
+}
+
+/* BOTÃO REMOVER */
+
+.remover-item {
+    background-color: transparent;
+    color: #e63924;
+    border: 1px solid #e63924;
+    padding: 9px 15px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.remover-item:hover {
+    background-color: #e63924;
+    color: #ffffff;
+}
+
+/* AJUSTE PARA CELULARES */
+
+@media (max-width: 450px) {
+    .item-carrinho {
+        gap: 10px;
+    }
+
+    .item-carrinho h3 {
+        font-size: 15px;
+    }
+
+    .remover-item {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+}
+
+
+/* CONTROLES DE QUANTIDADE */
+
+.controle-quantidade {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.controle-quantidade button {
+    width: 30px;
+    height: 30px;
+    background-color: #333333;
+    color: #ffffff;
+    border: 1px solid #555555;
+    border-radius: 5px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.controle-quantidade button:hover {
+    background-color: #e63924;
+    border-color: #e63924;
+}
+
+.controle-quantidade span {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: bold;
+    min-width: 15px;
+    text-align: center;
+}
