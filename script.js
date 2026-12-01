@@ -146,7 +146,7 @@ function atualizarCarrinho() {
     }, 0);
 
     contadorCarrinho.textContent = quantidadeTotal;
-    
+
     // SALVAR CARRINHO NO NAVEGADOR
     localStorage.setItem("carrinho", JSON.stringify(carrinho));
 
@@ -377,4 +377,86 @@ document.addEventListener("keydown", (evento) => {
 
 });
 
+const botaoFazerPedido = document.querySelector(".botao-pedido");
+const secaoCarrinho = document.querySelector("#carrinho");
 
+botaoFazerPedido.addEventListener("click", () => {
+    secaoCarrinho.classList.remove("destacar-carrinho");
+
+    void secaoCarrinho.offsetWidth;
+
+    secaoCarrinho.classList.add("destacar-carrinho");
+});
+
+
+// BOTÃO VOLTAR AO TOPO
+
+const botaoVoltarTopo = document.querySelector("#voltar-topo");
+
+// MOSTRAR OU ESCONDER O BOTÃO
+
+window.addEventListener("scroll", () => {
+
+    if (window.scrollY > 400) {
+        botaoVoltarTopo.classList.add("ativo");
+    } else {
+        botaoVoltarTopo.classList.remove("ativo");
+    }
+
+});
+
+// VOLTAR AO INÍCIO DA PÁGINA
+
+botaoVoltarTopo.addEventListener("click", () => {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+
+// FAQ INTERATIVO
+
+const perguntasFaq = document.querySelectorAll(".faq-pergunta");
+
+perguntasFaq.forEach((pergunta) => {
+
+    pergunta.addEventListener("click", () => {
+
+        const item = pergunta.closest(".faq-item");
+
+        const resposta = item.querySelector(".faq-resposta");
+
+        const icone = pergunta.querySelector("span");
+
+        const estaAberto = item.classList.contains("aberto");
+
+        // FECHAR TODAS AS RESPOSTAS
+
+        document.querySelectorAll(".faq-item").forEach((outroItem) => {
+
+            outroItem.classList.remove("aberto");
+
+            outroItem.querySelector(".faq-resposta").style.maxHeight = null;
+
+            outroItem.querySelector(".faq-pergunta span").textContent = "+";
+
+        });
+
+        // ABRIR A RESPOSTA SE ESTAVA FECHADA
+
+        if (!estaAberto) {
+
+            item.classList.add("aberto");
+
+            resposta.style.maxHeight = resposta.scrollHeight + "px";
+
+            icone.textContent = "−";
+
+        }
+
+    });
+
+});

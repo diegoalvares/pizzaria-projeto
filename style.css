@@ -1252,3 +1252,684 @@ a {
     font-weight: bold;
     transition: 0.3s;
 }
+
+/* DESTAQUE DO CARRINHO */
+
+
+.carrinho.destacar-carrinho {
+    animation: destaqueCarrinho 1.2s ease;
+}
+
+@keyframes destaqueCarrinho {
+    0% {
+        background-color: #1c1c1c;
+    }
+
+    30% {
+        background-color: #492019;
+    }
+
+    100% {
+        background-color: #1c1c1c;
+    }
+}
+
+
+/* BOTÃO FLUTUANTE DO WHATSAPP */
+
+.whatsapp-flutuante {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 9998;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 13px 20px;
+    background: #25d366;
+    color: #ffffff;
+
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    transition: 0.3s ease;
+    text-shadow: #303030 1px 1px 2px;
+}
+
+.whatsapp-flutuante strong {
+    font-size: 22px;
+}
+
+.whatsapp-flutuante:hover {
+    background: #1da851;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* AJUSTE PARA CELULARES */
+
+@media (max-width: 480px) {
+    .whatsapp-flutuante {
+        right: 15px;
+        bottom: 15px;
+        padding: 12px 16px;
+        font-size: 12px;
+    }
+}
+
+
+/* BOTÃO VOLTAR AO TOPO */
+
+.voltar-topo {
+    position: fixed;
+    right: 30px;
+    bottom: 100px;
+    z-index: 9997;
+
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #e63924;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 50%;
+
+    font-size: 25px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+
+    transition: 0.3s ease;
+}
+
+.voltar-topo.ativo {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.voltar-topo:hover {
+    background: #c52e1d;
+    transform: translateY(-5px);
+}
+
+/* AJUSTE PARA CELULARES */
+
+@media (max-width: 480px) {
+    .voltar-topo {
+        right: 20px;
+        bottom: 85px;
+        width: 40px;
+        height: 40px;
+    }
+}
+
+
+/* RODAPÉ */
+
+.rodape {
+    background: #111111;
+    border-top: 1px solid #333333;
+    padding: 70px 0 0;
+}
+
+.rodape-conteudo {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 55px;
+}
+
+.rodape-marca .logo {
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.rodape-marca p {
+    max-width: 300px;
+    color: #999999;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.rodape-links,
+.rodape-contato {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.rodape h3 {
+    color: #ffffff;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.rodape-links a,
+.rodape-contato a,
+.rodape-contato p {
+    color: #999999;
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.rodape-links a:hover,
+.rodape-contato a:hover {
+    color: #e63924;
+}
+
+.rodape-inferior {
+    border-top: 1px solid #333333;
+    padding: 22px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.rodape-inferior p,
+.rodape-inferior span {
+    color: #777777;
+    font-size: 12px;
+}
+
+/* RESPONSIVIDADE DO RODAPÉ */
+
+@media (max-width: 768px) {
+    .rodape-conteudo {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+
+    .rodape-marca {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 480px) {
+    .rodape {
+        padding-top: 50px;
+    }
+
+    .rodape-conteudo {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .rodape-marca {
+        grid-column: auto;
+    }
+
+    .rodape-inferior {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+
+/* SEÇÃO NOSSA HISTÓRIA */
+
+.sobre {
+    background: #1a1a1a;
+    padding: 110px 0;
+}
+
+.sobre-conteudo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 75px;
+}
+
+.sobre-imagem {
+    height: 480px;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.sobre-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s ease;
+}
+
+.sobre-imagem:hover img {
+    transform: scale(1.05);
+}
+
+.sobre-texto .subtitulo {
+    display: block;
+    color: #e63924;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.sobre-texto h2 {
+    color: #ffffff;
+    font-size: 38px;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.sobre-texto p {
+    color: #aaaaaa;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.botao-sobre {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 14px 25px;
+    background: #e63924;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.botao-sobre:hover {
+    background: #c52e1d;
+    transform: translateY(-3px);
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+    .sobre {
+        padding: 75px 0;
+    }
+
+    .sobre-conteudo {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .sobre-imagem {
+        height: 350px;
+    }
+
+    .sobre-texto h2 {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 480px) {
+    .sobre-imagem {
+        height: 280px;
+    }
+
+    .sobre-texto h2 {
+        font-size: 28px;
+    }
+}
+
+
+/* SEÇÃO DIFERENCIAIS */
+
+.diferenciais {
+    background: #111111;
+    padding: 100px 0;
+}
+
+.diferenciais-cabecalho {
+    max-width: 650px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.diferenciais-cabecalho .subtitulo {
+    display: block;
+    color: #e63924;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.diferenciais-cabecalho h2 {
+    color: #ffffff;
+    font-size: 36px;
+    margin-bottom: 18px;
+}
+
+.diferenciais-cabecalho p {
+    color: #999999;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.diferenciais-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.diferencial-card {
+    background: #1c1c1c;
+    border: 1px solid #333333;
+    border-radius: 12px;
+    padding: 40px 30px;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.diferencial-card:hover {
+    transform: translateY(-8px);
+    border-color: #e63924;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.diferencial-icone {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+
+    background: rgba(230, 57, 36, 0.12);
+    color: #e63924;
+
+    border-radius: 50%;
+    font-size: 30px;
+}
+
+.diferencial-card h3 {
+    color: #ffffff;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.diferencial-card p {
+    color: #999999;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+    .diferenciais {
+        padding: 75px 0;
+    }
+
+    .diferenciais-cards {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .diferenciais-cabecalho h2 {
+        font-size: 30px;
+    }
+
+    .diferencial-card {
+        padding: 35px 25px;
+    }
+}
+
+
+/* SEÇÃO DEPOIMENTOS */
+
+.depoimentos {
+    background: #1a1a1a;
+    padding: 100px 0;
+}
+
+.depoimentos-cabecalho {
+    max-width: 650px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.depoimentos-cabecalho .subtitulo {
+    display: block;
+    color: #e63924;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.depoimentos-cabecalho h2 {
+    color: #ffffff;
+    font-size: 36px;
+    margin-bottom: 18px;
+}
+
+.depoimentos-cabecalho p {
+    color: #999999;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.depoimentos-aviso {
+    display: inline-block;
+    margin-top: 15px;
+    color: #888888;
+    font-size: 11px;
+    font-style: italic;
+}
+
+.depoimentos-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.depoimento-card {
+    background: #222222;
+    border: 1px solid #383838;
+    border-radius: 12px;
+    padding: 35px 30px;
+    transition: 0.3s ease;
+}
+
+.depoimento-card:hover {
+    transform: translateY(-7px);
+    border-color: #e63924;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.depoimento-estrelas {
+    color: #ffbd35;
+    font-size: 20px;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
+
+.depoimento-card > p {
+    color: #cccccc;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.depoimento-cliente {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding-top: 20px;
+    border-top: 1px solid #383838;
+}
+
+.cliente-inicial {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(230, 57, 36, 0.15);
+    color: #e63924;
+    border-radius: 50%;
+    font-size: 18px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.depoimento-cliente h3 {
+    color: #ffffff;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.depoimento-cliente span {
+    color: #888888;
+    font-size: 11px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+    .depoimentos {
+        padding: 75px 0;
+    }
+
+    .depoimentos-cards {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .depoimentos-cabecalho h2 {
+        font-size: 30px;
+    }
+
+    .depoimento-card {
+        padding: 30px 25px;
+    }
+}
+
+
+/* SEÇÃO FAQ */
+
+.faq {
+    background: #111111;
+    padding: 100px 0;
+}
+
+.faq-cabecalho {
+    max-width: 650px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+.faq-cabecalho .subtitulo {
+    display: block;
+    color: #e63924;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.faq-cabecalho h2 {
+    color: #ffffff;
+    font-size: 36px;
+    margin-bottom: 18px;
+}
+
+.faq-cabecalho p {
+    color: #999999;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.faq-lista {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    background: #1c1c1c;
+    border: 1px solid #333333;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.faq-item:hover {
+    border-color: #e63924;
+}
+
+.faq-pergunta {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 22px 25px;
+    background: transparent;
+    border: none;
+
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: left;
+
+    cursor: pointer;
+}
+
+.faq-pergunta span {
+    color: #e63924;
+    font-size: 25px;
+    font-weight: normal;
+    transition: 0.3s;
+}
+
+.faq-resposta {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+}
+
+.faq-resposta p {
+    color: #aaaaaa;
+    font-size: 14px;
+    line-height: 1.8;
+    padding: 0 25px 22px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 480px) {
+    .faq {
+        padding: 75px 0;
+    }
+
+    .faq-cabecalho h2 {
+        font-size: 30px;
+    }
+
+    .faq-pergunta {
+        padding: 18px;
+        font-size: 14px;
+    }
+
+    .faq-resposta p {
+        padding: 0 18px 18px;
+    }
+}
