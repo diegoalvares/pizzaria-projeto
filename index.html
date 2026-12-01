@@ -235,12 +235,17 @@
 
         <section class="carrinho" id="carrinho">
 
-            <div class="container">
-
+            <div class="container">                
                 <div class="carrinho-cabecalho">
-                    <span class="subtitulo">SEU PEDIDO</span>
-                    <h2>Seu carrinho</h2>
-                    <p>Confira suas escolhas antes de finalizar.</p>
+                    <div>
+                        <span class="subtitulo">SEU PEDIDO</span>
+                        <h2>Seu carrinho</h2>
+                        <p>Confira suas escolhas antes de finalizar.</p>
+                    </div>
+
+                    <button type="button" id="limpar-carrinho">
+                        Limpar carrinho
+                    </button>
                 </div>
 
                 <div class="carrinho-conteudo">
@@ -281,6 +286,38 @@
         </section>
 
     </main>
+
+    <!-- MODAL DE CONFIRMAÇÃO -->
+
+    <div class="modal-overlay" id="modal-limpar">
+
+        <div class="modal-card">
+
+            <div class="modal-icone">
+                !
+            </div>
+
+            <h2>Limpar carrinho?</h2>
+
+            <p>
+                Tem certeza de que deseja remover todos os itens do seu pedido?
+            </p>
+
+            <div class="modal-botoes">
+
+                <button type="button" id="cancelar-limpeza">
+                    Cancelar
+                </button>
+
+                <button type="button" id="confirmar-limpeza">
+                    Sim, limpar
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
 
 
     <footer>

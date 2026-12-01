@@ -819,6 +819,21 @@ a {
     transition: 0.3s;
 }
 
+
+#limpar-carrinho:disabled {
+    background-color: #555555;
+    color: #999999;
+    border-color: #555555;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+#limpar-carrinho:disabled:hover {
+    background-color: #555555;
+    color: #999999;
+}
+
+
 #finalizar-pedido:hover {
     background-color: #bd2919;
 }
@@ -947,4 +962,207 @@ a {
     font-weight: bold;
     min-width: 15px;
     text-align: center;
+}
+
+
+/* MINIATURAS DAS PIZZAS NO CARRINHO */
+
+.item-carrinho {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.imagem-item-carrinho {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 10px;
+    flex-shrink: 0;
+    border: 1px solid #444444;
+}
+
+.informacoes-item-carrinho {
+    flex: 1;
+    min-width: 0;
+}
+
+.informacoes-item-carrinho h3 {
+    margin-bottom: 10px;
+}
+
+.informacoes-item-carrinho .controle-quantidade {
+    margin-bottom: 10px;
+}
+
+/* AJUSTE PARA CELULARES */
+
+@media (max-width: 450px) {
+
+    .item-carrinho {
+        gap: 10px;
+    }
+
+    .imagem-item-carrinho {
+        width: 65px;
+        height: 65px;
+    }
+
+    .informacoes-item-carrinho h3 {
+        font-size: 14px;
+    }
+
+    .item-carrinho .remover-item {
+        padding: 7px;
+        font-size: 10px;
+    }
+
+}
+
+#finalizar-pedido:disabled {
+    background-color: #555555;
+    color: #999999;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+#finalizar-pedido:disabled:hover {
+    background-color: #555555;
+}
+
+
+/* BOTÃO LIMPAR CARRINHO */
+
+#limpar-carrinho {
+    background: transparent;
+    color: #e63924;
+    border: 1px solid #e63924;
+    padding: 11px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 25px;
+}
+
+#limpar-carrinho:hover {
+    background: #e63924;
+    color: #ffffff;
+}
+
+
+/* MODAL DE CONFIRMAÇÃO */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 9999;
+    backdrop-filter: blur(5px);
+}
+
+.modal-overlay.ativo {
+    display: flex;
+}
+
+.modal-card {
+    background: #1c1c1c;
+    border: 1px solid #383838;
+    border-radius: 14px;
+    padding: 35px;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    animation: aparecerModal 0.3s ease;
+}
+
+.modal-icone {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    border: 2px solid #e63924;
+    border-radius: 50%;
+    color: #e63924;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.modal-card h2 {
+    color: #ffffff;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.modal-card p {
+    color: #aaaaaa;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+.modal-botoes {
+    display: flex;
+    gap: 12px;
+}
+
+.modal-botoes button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#cancelar-limpeza {
+    background: transparent;
+    border: 1px solid #555555;
+    color: #ffffff;
+}
+
+#cancelar-limpeza:hover {
+    background: #333333;
+}
+
+#confirmar-limpeza {
+    background: #e63924;
+    border: 1px solid #e63924;
+    color: #ffffff;
+}
+
+#confirmar-limpeza:hover {
+    background: #c52e1d;
+    border-color: #c52e1d;
+}
+
+@keyframes aparecerModal {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 400px) {
+    .modal-card {
+        padding: 25px 20px;
+    }
+
+    .modal-botoes {
+        flex-direction: column;
+    }
 }

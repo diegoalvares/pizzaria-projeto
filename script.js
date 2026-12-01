@@ -1,4 +1,3 @@
-
 // FILTROS DO CARDÁPIO
 
 const botoesCategorias = document.querySelectorAll(".categoria-btn");
@@ -51,7 +50,9 @@ const subtotalElemento = document.querySelector("#subtotal");
 
 const totalElemento = document.querySelector("#total");
 
-let carrinho = [];
+let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+const botaoLimparCarrinho = document.querySelector("#limpar-carrinho");
 
 
 // ADICIONAR PIZZAS AO CARRINHO
@@ -63,6 +64,8 @@ botoesAdicionar.forEach((botao, indice) => {
         const pizza = botao.closest(".pizza-card");
 
         const nome = pizza.querySelector("h3").textContent;
+
+        const imagem = pizza.querySelector(".pizza-imagem img").src;
 
         const precoTexto = pizza.querySelector(".pizza-rodape strong").textContent;
 
@@ -79,10 +82,11 @@ botoesAdicionar.forEach((botao, indice) => {
         } else {
 
             carrinho.push({
-                nome: nome,
-                preco: preco,
-                quantidade: 1
-            });
+            nome: nome,
+            preco: preco,
+            imagem: imagem,
+            quantidade: 1
+        });
 
         }
 
@@ -100,6 +104,16 @@ function atualizarCarrinho() {
 
     itensCarrinho.innerHTML = "";
 
+    // CONTROLAR BOTÃO DE FINALIZAÇÃO
+
+    const botaoFinalizar = document.querySelector("#finalizar-pedido");
+
+    botaoFinalizar.disabled = carrinho.length === 0;
+    botaoLimparCarrinho.disabled = carrinho.length === 0;
+
+    // SALVAR CARRINHO NO NAVEGADOR
+    localStorage.setItem("carrinho", JSON.stringify(carrinho));
+
     if (carrinho.length === 0) {
 
         itensCarrinho.innerHTML = `
@@ -116,11 +130,17 @@ function atualizarCarrinho() {
         const elemento = document.createElement("div");
 
         elemento.classList.add("item-carrinho");
-
+        
         elemento.innerHTML = `
-            <div>
+            <img
+                src="${item.imagem}"
+                alt="${item.nome}"
+                class="imagem-item-carrinho"
+            >
+
+            <div class="informacoes-item-carrinho">
                 <h3>${item.nome}</h3>
-                
+
                 <div class="controle-quantidade">
                     <button class="diminuir-item" data-indice="${indice}">−</button>
 
@@ -137,25 +157,31 @@ function atualizarCarrinho() {
             </button>
         `;
 
+
         itensCarrinho.appendChild(elemento);
 
     });
 
     // REMOVER PRODUTOS DO CARRINHO
 
-    const botoesRemover = document.querySelectorAll(".remover-item");
+    
+// REMOVER ITEM DO CARRINHO
 
-    botoesRemover.forEach((botao) => {
+const botoesRemover = document.querySelectorAll(".remover-item");
 
-        botao.addEventListener("click", () => {
+botoesRemover.forEach((botao) => {
 
-            const indice = Number(botao.dataset.indice);
+    botao.addEventListener("click", () => {
 
-            carrinho.splice(indice, 1);
+        const indice = Number(botao.dataset.indice);
 
-            atualizarCarrinho();
+        carrinho.splice(indice, 1);
 
-        });
+        atualizarCarrinho();
+
+    });
+
+});
 
 
 // AUMENTAR QUANTIDADE
@@ -176,29 +202,29 @@ botoesAumentar.forEach((botao) => {
 
 });
 
-        // DIMINUIR QUANTIDADE
 
-        const botoesDiminuir = document.querySelectorAll(".diminuir-item");
+// DIMINUIR QUANTIDADE
 
-        botoesDiminuir.forEach((botao) => {
+const botoesDiminuir = document.querySelectorAll(".diminuir-item");
 
-            botao.addEventListener("click", () => {
+botoesDiminuir.forEach((botao) => {
 
-                const indice = Number(botao.dataset.indice);
+    botao.addEventListener("click", () => {
 
-                carrinho[indice].quantidade--;
+        const indice = Number(botao.dataset.indice);
 
-                if (carrinho[indice].quantidade <= 0) {
-                    carrinho.splice(indice, 1);
-                }
+        carrinho[indice].quantidade--;
 
-                atualizarCarrinho();
+        if (carrinho[indice].quantidade <= 0) {
+            carrinho.splice(indice, 1);
+        }
 
-            });
-
-        });
+        atualizarCarrinho();
 
     });
+
+});
+
 
     // CALCULAR VALOR TOTAL
 
@@ -211,3 +237,111 @@ botoesAumentar.forEach((botao) => {
     totalElemento.textContent = `R$ ${subtotal.toFixed(2).replace(".", ",")}`;
 
 }
+
+
+// FINALIZAR PEDIDO PELO WHATSAPP
+
+const botaoFinalizar = document.querySelector("#finalizar-pedido");
+
+const whatsappPizzaria = "5581979122333";
+
+botaoFinalizar.addEventListener("click", () => {
+
+    if (carrinho.length === 0) {
+
+        alert("Seu carrinho está vazio! Escolha uma pizza primeiro.");
+
+        return;
+
+    }
+
+    let mensagem = "Olá! Gostaria de fazer o seguinte pedido:\n\n";
+
+    carrinho.forEach((item) => {
+
+        mensagem += `🍕 ${item.nome}\n`;
+        mensagem += `Quantidade: ${item.quantidade}\n`;
+        mensagem += `Valor: R$ ${(item.preco * item.quantidade).toFixed(2).replace(".", ",")}\n\n`;
+
+    });
+
+    const subtotal = carrinho.reduce((acumulador, item) => {
+        return acumulador + (item.preco * item.quantidade);
+    }, 0);
+
+    mensagem += `*TOTAL: R$ ${subtotal.toFixed(2).replace(".", ",")}*`;
+
+    const link = `https://wa.me/${whatsappPizzaria}?text=${encodeURIComponent(mensagem)}`;
+
+    window.open(link, "_blank");
+
+});
+
+atualizarCarrinho();
+
+
+// LIMPAR TODO O CARRINHO
+
+
+// MODAL DE CONFIRMAÇÃO
+
+const modalLimpar = document.querySelector("#modal-limpar");
+
+const botaoCancelarLimpeza = document.querySelector("#cancelar-limpeza");
+
+const botaoConfirmarLimpeza = document.querySelector("#confirmar-limpeza");
+
+
+// ABRIR MODAL
+
+botaoLimparCarrinho.addEventListener("click", () => {
+
+    modalLimpar.classList.add("ativo");
+
+});
+
+
+// CANCELAR LIMPEZA
+
+botaoCancelarLimpeza.addEventListener("click", () => {
+
+    modalLimpar.classList.remove("ativo");
+
+});
+
+
+// CONFIRMAR LIMPEZA
+
+botaoConfirmarLimpeza.addEventListener("click", () => {
+
+    carrinho = [];
+
+    atualizarCarrinho();
+
+    modalLimpar.classList.remove("ativo");
+
+});
+
+
+// FECHAR MODAL CLICANDO FORA DO CARD
+
+modalLimpar.addEventListener("click", (evento) => {
+
+    if (evento.target === modalLimpar) {
+        modalLimpar.classList.remove("ativo");
+    }
+
+});
+
+
+// FECHAR MODAL COM ESC
+
+document.addEventListener("keydown", (evento) => {
+
+    if (evento.key === "Escape") {
+        modalLimpar.classList.remove("ativo");
+    }
+
+});
+
+
