@@ -52,6 +52,28 @@ const totalElemento = document.querySelector("#total");
 
 let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
 
+
+// NOTIFICAÇÃO DE PIZZA ADICIONADA
+
+const notificacaoCarrinho = document.querySelector("#notificacao-carrinho");
+
+let temporizadorNotificacao;
+
+function mostrarNotificacao() {
+
+    notificacaoCarrinho.classList.add("ativo");
+
+    clearTimeout(temporizadorNotificacao);
+
+    temporizadorNotificacao = setTimeout(() => {
+
+        notificacaoCarrinho.classList.remove("ativo");
+
+    }, 3000);
+
+}
+
+
 const botaoLimparCarrinho = document.querySelector("#limpar-carrinho");
 
 
@@ -91,6 +113,8 @@ botoesAdicionar.forEach((botao, indice) => {
         }
 
         atualizarCarrinho();
+        
+        mostrarNotificacao();
 
     });
 
@@ -109,8 +133,20 @@ function atualizarCarrinho() {
     const botaoFinalizar = document.querySelector("#finalizar-pedido");
 
     botaoFinalizar.disabled = carrinho.length === 0;
+    
     botaoLimparCarrinho.disabled = carrinho.length === 0;
 
+
+    // ATUALIZAR CONTADOR DO CARRINHO
+
+    const contadorCarrinho = document.querySelector("#contador-carrinho");
+
+    const quantidadeTotal = carrinho.reduce((total, item) => {
+        return total + item.quantidade;
+    }, 0);
+
+    contadorCarrinho.textContent = quantidadeTotal;
+    
     // SALVAR CARRINHO NO NAVEGADOR
     localStorage.setItem("carrinho", JSON.stringify(carrinho));
 
@@ -278,9 +314,6 @@ botaoFinalizar.addEventListener("click", () => {
 });
 
 atualizarCarrinho();
-
-
-// LIMPAR TODO O CARRINHO
 
 
 // MODAL DE CONFIRMAÇÃO
