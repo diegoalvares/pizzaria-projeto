@@ -1933,3 +1933,105 @@ a {
         padding: 0 18px 18px;
     }
 }
+
+
+/* ACESSIBILIDADE: CONTRASTE DOS TEXTOS */
+
+.subtitulo,
+.hero-etiqueta,
+.pizza-categoria,
+.logo span,
+.hero-texto h1 span,
+.hero-destaque span,
+.cardapio-cabecalho h2 span,
+.item-carrinho strong,
+.resumo-linha.total strong {
+    color: #ff6b5a;
+}
+
+
+/* ACESSIBILIDADE: CONTRASTE DOS BOTÕES */
+
+/* COR PRINCIPAL DOS BOTÕES */
+
+.botao-pedido,
+.botao-principal,
+.pizza-rodape button,
+.categoria-btn.ativo,
+.categoria-btn:hover,
+#finalizar-pedido {
+    background-color: #b52b19;
+    color: #ffffff;
+}
+
+/* EFEITO AO PASSAR O MOUSE */
+
+.botao-pedido:hover,
+.botao-principal:hover,
+.pizza-rodape button:hover,
+#finalizar-pedido:hover {
+    background-color: #8f2116;
+    color: #ffffff;
+}
+
+/* BORDA DO FILTRO ATIVO */
+
+.categoria-btn.ativo,
+.categoria-btn:hover {
+    border-color: #b52b19;
+}
+
+
+/* ACESSIBILIDADE: AJUSTES FINAIS DE CONTRASTE */
+
+/* SUBTÍTULOS DAS SEÇÕES */
+
+.sobre-texto .subtitulo,
+.diferenciais-cabecalho .subtitulo,
+.depoimentos-cabecalho .subtitulo,
+.faq-cabecalho .subtitulo {
+    color: #ff6b5a;
+}
+
+/* TEXTOS DOS DEPOIMENTOS */
+
+.depoimento-cliente span {
+    color: #b5b5b5;
+}
+
+/* TEXTOS DO RODAPÉ */
+
+.rodape-marca p,
+.rodape-links a,
+.rodape-contato a,
+.rodape-contato p,
+.rodape-inferior p,
+.rodape-inferior span {
+    color: #b5b5b5;
+}
+
+/* BOTÃO FLUTUANTE DO WHATSAPP */
+
+.whatsapp-flutuante {
+    background-color: #087a3a;
+    color: #ffffff;
+}
+
+.whatsapp-flutuante:hover {
+    background-color: #06632f;
+    color: #ffffff;
+}
+
+
+/* ACESSIBILIDADE: BOTÃO NOSSA HISTÓRIA */
+
+.botao-sobre {
+    background-color: #b52b19;
+    color: #ffffff;
+}
+
+.botao-sobre:hover {
+    background-color: #8f2116;
+    color: #ffffff;
+}
+
